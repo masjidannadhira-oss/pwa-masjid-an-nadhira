@@ -20,6 +20,24 @@
     <a href="URL_WEB_APP_GOOGLE_APPS_SCRIPT">
       Buka Aplikasi Administrasi
     </a>
-  </p>
+  </p> 
+  
+<script>
+  // Mendaftarkan Service Worker PWA
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker
+        .register("./service-worker.js")
+        .then(function () {
+          console.log("PWA Masjid An Nadhira siap.");
+        })
+        .catch(function (error) {
+          console.error("PWA gagal didaftarkan:", error);
+        });
+    });
+  }
+</script>
+</body>
+</html>
 </body>
 </html>
